@@ -1,0 +1,60 @@
+<%- include("partials/header") %>
+
+<div id="wrapper">
+    <div id="main">
+        <section class="panel color2" style="min-width: 26rem; max-width: 40rem;">
+            <div class="inner">
+                <h2 class="major">Kapcsolat</h2>
+                <p>Kérdésed, torta-rendelési ötleted vagy visszajelzésed van a cukrászdával kapcsolatban? Írj nekünk!</p>
+
+                <% if (success) { %>
+                    <p style="color: #90ee90; font-weight: bold;"><%= success %></p>
+                <% } %>
+
+                <% if (errors && errors.length > 0) { %>
+                    <div style="color: #ff8a80; margin-bottom: 1rem;">
+                        <strong>Kérlek, javítsd az alábbi hibákat:</strong>
+                        <ul>
+                            <% errors.forEach(err => { %>
+                                <li><%= err %></li>
+                            <% }) %>
+                        </ul>
+                    </div>
+                <% } %>
+
+                <form method="POST" action="/kapcsolat">
+                    <div class="fields">
+                        <div class="field half">
+                            <label for="nev">Név</label>
+                            <input type="text" name="nev" id="nev" value="<%= formData.nev %>" required>
+                        </div>
+                        <div class="field half">
+                            <label for="email">E-mail cím</label>
+                            <input type="email" name="email" id="email" value="<%= formData.email %>" required>
+                        </div>
+                        <div class="field">
+                            <label for="targy">Tárgy</label>
+                            <input type="text" name="targy" id="targy" value="<%= formData.targy %>" required>
+                        </div>
+                        <div class="field">
+                            <label for="uzenet">Üzenet</label>
+                            <textarea name="uzenet" id="uzenet" rows="5" required><%= formData.uzenet %></textarea>
+                        </div>
+                    </div>
+                    <ul class="actions">
+                        <li><button type="submit" class="button primary">Üzenet küldése</button></li>
+                    </ul>
+                </form>
+            </div>
+        </section>
+
+        <%- include("partials/footer") %>
+    </div>
+</div>
+
+<script src="/assets/js/jquery.min.js"></script>
+<script src="/assets/js/browser.min.js"></script>
+<script src="/assets/js/breakpoints.min.js"></script>
+<script src="/assets/js/main.js"></script>
+</body>
+</html>

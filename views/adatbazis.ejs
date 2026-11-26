@@ -1,0 +1,104 @@
+<%- include("partials/header") %>
+
+<div id="wrapper">
+    <div id="main">
+
+        
+        <section class="panel color2" style="min-width: 34rem;">
+            <div class="inner">
+                <h2 class="major">Sütemények (suti)</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Név</th>
+                                <th>Típus</th>
+                                <th>Díjazott</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% sutik.forEach(s => { %>
+                                <tr>
+                                    <td><%= s.id %></td>
+                                    <td><strong><%= s.nev %></strong></td>
+                                    <td><%= s.tipus %></td>
+                                    <td><%= s.dijazott !== 0 ? "Igen" : "Nem" %></td>
+                                </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        
+        <section class="panel color4" style="min-width: 34rem;">
+            <div class="inner">
+                <h2 class="major">Mentes tartalom (tartalom)</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Sütemény (sutiid)</th>
+                                <th>Mentes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% tartalmak.forEach(t => {
+                                const s = sutiMap.get(t.sutiid);
+                            %>
+                                <tr>
+                                    <td><%= t.id %></td>
+                                    <td><%= s ? `${s.nev} (#${t.sutiid})` : `#${t.sutiid}` %></td>
+                                    <td><strong><%= t.mentes %></strong></td>
+                                </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        
+        <section class="panel color1" style="min-width: 34rem;">
+            <div class="inner">
+                <h2 class="major">Árak (ar)</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Sütemény (sutiid)</th>
+                                <th>Érték</th>
+                                <th>Egység</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% arak.forEach(a => {
+                                const s = sutiMap.get(a.sutiid);
+                            %>
+                                <tr>
+                                    <td><%= a.id %></td>
+                                    <td><%= s ? `${s.nev} (#${a.sutiid})` : `#${a.sutiid}` %></td>
+                                    <td><strong><%= a.ertek %> Ft</strong></td>
+                                    <td><%= a.egyseg || "-" %></td>
+                                </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <%- include("partials/footer") %>
+    </div>
+</div>
+
+<script src="/assets/js/jquery.min.js"></script>
+<script src="/assets/js/browser.min.js"></script>
+<script src="/assets/js/breakpoints.min.js"></script>
+<script src="/assets/js/main.js"></script>
+</body>
+</html>

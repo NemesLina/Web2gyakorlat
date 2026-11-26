@@ -1,0 +1,59 @@
+<%- include("partials/header") %>
+
+<div id="wrapper">
+    <div id="main">
+        <section class="panel color4" style="min-width: 42rem;">
+            <div class="inner">
+                <h2 class="major">Beérkezett üzenetek</h2>
+                <p>Üzenetek fordított időrendben (a legfrissebb elöl).</p>
+
+                <% if (!uzenetetek || uzenetek.length === 0) { %>
+                    <p>Még nem érkezett üzenet az adatbázisba.</p>
+                <% } else { %>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Küldés ideje</th>
+                                    <th>Név</th>
+                                    <th>E-mail</th>
+                                    <th>Tárgy</th>
+                                    <th>Üzenet</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% uzenetek.forEach(u => { %>
+                                    <tr>
+                                        <td>
+                                            <%= new Date(u.createdAt).toLocaleString("hu-HU", {
+                                                year: "numeric",
+                                                month: "2-digit",
+                                                day: "2-digit",
+                                                hour: "2-digit",
+                                                minute: "2-digit",
+                                                second: "2-digit"
+                                            }) %>
+                                        </td>
+                                        <td><strong><%= u.nev %></strong></td>
+                                        <td><%= u.email %></td>
+                                        <td><%= u.targy %></td>
+                                        <td><%= u.uzenet %></td>
+                                    </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    </div>
+                <% } %>
+            </div>
+        </section>
+
+        <%- include("partials/footer") %>
+    </div>
+</div>
+
+<script src="/assets/js/jquery.min.js"></script>
+<script src="/assets/js/browser.min.js"></script>
+<script src="/assets/js/breakpoints.min.js"></script>
+<script src="/assets/js/main.js"></script>
+</body>
+</html>

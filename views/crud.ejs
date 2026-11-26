@@ -1,0 +1,91 @@
+<%- include("partials/header") %>
+
+<div id="wrapper">
+    <div id="main">
+
+        
+        <section class="panel color2" style="min-width: 26rem; max-width: 36rem;">
+            <div class="inner">
+                <h2 class="major">
+                    <%= editItem ? `Sütemény szerkesztése (#${editItem.id})` : "Új sütemény hozzáadása" %>
+                </h2>
+
+                <% if (crudMessage) { %>
+                    <p style="color: #90ee90; font-weight: bold;"><%= crudMessage %></p>
+                <% } %>
+
+                <form method="POST" action="<%= editItem ? `/crud/update/${editItem.id}` : '/crud/create' %>">
+                    <div class="fields">
+                        <div class="field">
+                            <label for="nev">Sütemény neve</label>
+                            <input type="text" name="nev" id="nev" value="<%= editItem ? editItem.nev : '' %>" required>
+                        </div>
+                        <div class="field">
+                            <label for="tipus">Típus (pl. torta, pite, vegyes)</label>
+                            <input type="text" name="tipus" id="tipus" value="<%= editItem ? editItem.tipus : '' %>" required>
+                        </div>
+                        <div class="field">
+                            <input type="checkbox" id="dijazott" name="dijazott" <%= editItem && editItem.dijazott !== 0 ? 'checked' : '' %>>
+                            <label for="dijazott">Díjazott sütemény (Magyarország Tortája)</label>
+                        </div>
+                    </div>
+                    <ul class="actions">
+                        <li>
+                            <button type="submit" class="button primary">
+                                <%= editItem ? "Módosítás mentése" : "Hozzáadás" %>
+                            </button>
+                        </li>
+                        <% if (editItem) { %>
+                            <li><a href="/crud" class="button">Mégse</a></li>
+                        <% } %>
+                    </ul>
+                </form>
+            </div>
+        </section>
+
+        
+        <section class="panel color4" style="min-width: 40rem;">
+            <div class="inner">
+                <h2 class="major">Sütemények kezelése (CRUD)</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Név</th>
+                                <th>Típus</th>
+                                <th>Díjazott</th>
+                                <th>Műveletek</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% sutik.forEach(s => { %>
+                                <tr>
+                                    <td><%= s.id %></td>
+                                    <td><strong><%= s.nev %></strong></td>
+                                    <td><%= s.tipus %></td>
+                                    <td><%= s.dijazott !== 0 ? "Igen" : "Nem" %></td>
+                                    <td style="white-space: nowrap;">
+                                        <a href="/crud?edit=<%= s.id %>" class="button small">Szerkesztés</a>
+                                        <form method="POST" action="/crud/delete/<%= s.id %>" style="display: inline;" onsubmit="return confirm('Biztosan törlöd ezt a süteményt?');">
+                                            <button type="submit" class="button small">Törlés</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <%- include("partials/footer") %>
+    </div>
+</div>
+
+<script src="/assets/js/jquery.min.js"></script>
+<script src="/assets/js/browser.min.js"></script>
+<script src="/assets/js/breakpoints.min.js"></script>
+<script src="/assets/js/main.js"></script>
+</body>
+</html>

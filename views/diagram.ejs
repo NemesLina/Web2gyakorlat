@@ -1,0 +1,95 @@
+<%- include("partials/header") %>
+
+<div id="wrapper">
+    <div id="main">
+
+        
+        <section class="panel color2" style="min-width: 34rem; max-width: 44rem;">
+            <div class="inner">
+                <h2 class="major">Sütemények típusonként</h2>
+                <p>A <strong>suti</strong> kollekció alapján az egyes süteménytípusok darabszáma.</p>
+                <div style="position: relative; height: 320px; width: 100%; background: rgba(255,255,255,0.06); padding: 1rem; border-radius: 0.5rem;">
+                    <canvas id="tipusChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        
+        <section class="panel color4" style="min-width: 32rem; max-width: 40rem;">
+            <div class="inner">
+                <h2 class="major">Mentes jelölések megoszlása</h2>
+                <p>A <strong>tartalom</strong> kollekció alapján a mentes kategóriák gyakorisága.</p>
+                <div style="position: relative; height: 320px; width: 100%; background: rgba(255,255,255,0.06); padding: 1rem; border-radius: 0.5rem;">
+                    <canvas id="mentesChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <%- include("partials/footer") %>
+    </div>
+</div>
+
+<script src="/assets/js/jquery.min.js"></script>
+<script src="/assets/js/browser.min.js"></script>
+<script src="/assets/js/breakpoints.min.js"></script>
+<script src="/assets/js/main.js"></script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const tipusLabels = <%- JSON.stringify(tipusLabels) %>;
+    const tipusValues = <%- JSON.stringify(tipusValues) %>;
+    const mentesLabels = <%- JSON.stringify(mentesLabels) %>;
+    const mentesValues = <%- JSON.stringify(mentesValues) %>;
+
+    const palette = [
+        "#ff8fab", "#fb6f92", "#ffc2d1", "#cdb4db",
+        "#bde0fe", "#a2d2ff", "#ffd166", "#80ed99"
+    ];
+
+    new Chart(document.getElementById("tipusChart"), {
+        type: "bar",
+        data: {
+            labels: tipusLabels,
+            datasets: [{
+                label: "Sütemények száma (db)",
+                data: tipusValues,
+                backgroundColor: tipusLabels.map((_, i) => palette[i % palette.length]),
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { labels: { color: "#ffffff" } }
+            },
+            scales: {
+                x: { ticks: { color: "#ffffff" }, grid: { color: "rgba(255,255,255,0.1)" } },
+                y: { beginAtZero: true, ticks: { color: "#ffffff", precision: 0 }, grid: { color: "rgba(255,255,255,0.1)" } }
+            }
+        }
+    });
+
+    new Chart(document.getElementById("mentesChart"), {
+        type: "doughnut",
+        data: {
+            labels: mentesLabels,
+            datasets: [{
+                label: "Előfordulások száma",
+                data: mentesValues,
+                backgroundColor: mentesLabels.map((_, i) => palette[i % palette.length]),
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: "right", labels: { color: "#ffffff" } }
+            }
+        }
+    });
+</script>
+</body>
+</html>

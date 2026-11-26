@@ -1,0 +1,38 @@
+<%- include('partials/header') %>
+
+<div id="wrapper">
+    <div id="main">
+        <section class="panel color2" style="min-width: 24rem; max-width: 34rem;">
+            <div class="inner">
+                <h2 class="major">Bejelentkezés</h2>
+                <% if (error) { %>
+                    <p style="color: #ff8a80; font-weight: bold;"><%= error %></p>
+                <% } %>
+                <form method="POST" action="/login">
+                    <div class="fields">
+                        <div class="field">
+                            <label for="email">E-mail cím</label>
+                            <input type="email" name="email" id="email" required>
+                        </div>
+                        <div class="field">
+                            <label for="password">Jelszó</label>
+                            <input type="password" name="password" id="password" required>
+                        </div>
+                    </div>
+                    <ul class="actions">
+                        <li><button type="submit" class="button primary">Belépés</button></li>
+                        <li><a href="/register" class="button">Regisztráció</a></li>
+                    </ul>
+                </form>
+            </div>
+        </section>
+        <%- include('partials/footer') %>
+    </div>
+</div>
+
+<script src="/assets/js/jquery.min.js"></script>
+<script src="/assets/js/browser.min.js"></script>
+<script src="/assets/js/breakpoints.min.js"></script>
+<script src="/assets/js/main.js"></script>
+</body>
+</html>
