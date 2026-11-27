@@ -29,7 +29,7 @@ async function run() {
         await mongoose.connect(process.env.MONGO_URI);
         console.log("Csatlakozva a MongoDB Atlas-hoz.");
 
-        // 1. SUTI: id	nev	tipus	dijazott
+        
         const sutiRows = parseLines("suti.txt", "\t", true);
         const sutiDocs = sutiRows
             .filter(cols => cols.length >= 3 && cols[0] !== "" && !Number.isNaN(Number(cols[0])) && cols[1] !== "")
