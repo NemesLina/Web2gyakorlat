@@ -7,7 +7,8 @@
                 <h2 class="major">Beérkezett üzenetek</h2>
                 <p>Üzenetek fordított időrendben (a legfrissebb elöl).</p>
 
-                <% if (!uzenetetek || uzenetek.length === 0) { %>
+                <% const lista = typeof uzenetek !== 'undefined' && Array.isArray(uzenetek) ? uzenetek : []; %>
+                <% if (lista.length === 0) { %>
                     <p>Még nem érkezett üzenet az adatbázisba.</p>
                 <% } else { %>
                     <div class="table-wrapper">
@@ -16,7 +17,6 @@
                                 <tr>
                                     <th>Küldés ideje</th>
                                     <th>Név</th>
-                                    <th>E-mail</th>
                                     <th>Tárgy</th>
                                     <th>Üzenet</th>
                                 </tr>
@@ -35,7 +35,6 @@
                                             }) %>
                                         </td>
                                         <td><strong><%= u.nev %></strong></td>
-                                        <td><%= u.email %></td>
                                         <td><%= u.targy %></td>
                                         <td><%= u.uzenet %></td>
                                     </tr>

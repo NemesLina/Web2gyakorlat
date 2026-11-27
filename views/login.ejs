@@ -11,8 +11,8 @@
                 <form method="POST" action="/login">
                     <div class="fields">
                         <div class="field">
-                            <label for="email">E-mail cím</label>
-                            <input type="email" name="email" id="email" required>
+                            <label for="username">Felhasználónév</label>
+                            <input type="text" name="username" id="username" value="<%= (formData && formData.login) || '' %>" required>
                         </div>
                         <div class="field">
                             <label for="password">Jelszó</label>
@@ -21,7 +21,6 @@
                     </div>
                     <ul class="actions">
                         <li><button type="submit" class="button primary">Belépés</button></li>
-                        <li><a href="/register" class="button">Regisztráció</a></li>
                     </ul>
                 </form>
             </div>
