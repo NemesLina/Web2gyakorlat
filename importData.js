@@ -3,7 +3,7 @@ const fs = require("fs");
 const path = require("path");
 const mongoose = require("mongoose");
 
-// Cseréld ki a saját modelljeid elérési útjára, ha más mappában vannak:
+
 const Suti = require("./models/Suti");
 const Tartalom = require("./models/Tartalom");
 const Ar = require("./models/Ar");
@@ -40,7 +40,7 @@ async function run() {
                 dijazott: Number(dijazott) || 0
             }));
 
-        // 2. TARTALOM: igazítsd a tartalom.txt oszlopaihoz
+        
         const tartalomRows = parseLines("tartalom.txt", "\t", true);
         const tartalomDocs = tartalomRows
             .filter(cols => cols.length >= 2 && cols[0] !== "" && !Number.isNaN(Number(cols[0])))
@@ -50,7 +50,7 @@ async function run() {
                 mentes
             }));
 
-        // 3. AR: igazítsd az ar.txt oszlopaihoz
+        
         const arRows = parseLines("ar.txt", "\t", true);
         const arDocs = arRows
             .filter(cols => cols.length >= 2 && cols[0] !== "" && !Number.isNaN(Number(cols[0])))
